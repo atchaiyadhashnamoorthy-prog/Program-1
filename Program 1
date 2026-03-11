@@ -1,0 +1,24 @@
+class Solution:
+    def subarraySum(self, arr, target):
+        n = len(arr)
+        current_sum = 0
+        left = 0
+        
+        # 'right' pointer expands the window
+        for right in range(n):
+            current_sum += arr[right]
+            
+            # Shrink window from the left if current_sum exceeds target
+            # Ensure left doesn't exceed right to handle single elements > target
+            while current_sum > target and left < right:
+                current_sum -= arr[left]
+                left += 1
+            
+            # Check if the desired sum is achieved
+            if current_sum == target:
+                # Problem asks for 1-based indexing
+                return [left + 1, right + 1]
+        
+        # Return [-1] if no such subarray exists
+        return [-1]
+        
